@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divisa — Outfit Stylist</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>divisa <span>— Italian for uniform</span></h1>
+  <p>An outfit chatbot: tell it what you want to wear, and it builds complete looks around that piece for every occasion.</p>
+</header>
+<main>
+  <h2 class="step">01 · Who are we styling?</h2>
+  <div class="gender-row">
+    <button class="gender-card active" data-gender="male" aria-pressed="true"><strong>Male</strong><span>Tees, shirts, trousers, sneakers, boots &amp; tailoring</span></button>
+    <button class="gender-card" data-gender="female" aria-pressed="false"><strong>Female</strong><span>Dresses, blouses, skirts, heels, flats &amp; layering</span></button>
+  </div>
+
+  <div class="key-pieces">
+    <div><strong>Your key pieces — kept in every outfit</strong></div>
+    <div id="key-pieces"><span class="muted">No key piece yet — tell me what you want to wear.</span></div>
+    <div class="muted">Add another in chat — try “and black shoes” — or tap × to remove one.</div>
+  </div>
+
+  <h2 class="step">02 · Occasion</h2>
+  <p class="muted">Pick one or more. Night Out is first and default.</p>
+  <div id="occasion-row" class="pill-row"></div>
+
+  <h2 class="step">03 · Wardrobe categories</h2>
+  <p class="muted">Browse the Twelve70 categories. Tap any item to lock it in and build around it.</p>
+  <div id="library"></div>
+  <p id="library-total" class="muted"></p>
+
+  <section class="chat" aria-label="Divisa stylist chat">
+    <div class="chat-head">
+      <div class="avatar">D</div>
+      <div>
+        <div><strong>Divisa Stylist</strong> <span class="online">● ONLINE</span></div>
+        <div id="stylist-status" class="muted">Styling for Male · No key piece yet · Night Out</div>
+      </div>
+      <div class="spacer"></div>
+      <button id="start-over" type="button">Start over</button>
+    </div>
+    <div id="messages" class="messages" aria-live="polite"></div>
+    <div id="example-chips" style="padding:0 16px;"></div>
+    <div id="outfit-grid" class="outfit-grid"></div>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="chat-input" placeholder="e.g. I want to wear my black short sleeve t-shirt to the club…" aria-label="Message Divisa"></textarea>
+        <button id="send-btn" type="button" aria-label="Send message">➤</button>
+      </div>
+      <div class="composer-hint">Press Enter to send · Shift + Enter for a new line · Name colour + item + place — “Black shirt and black shoes for dinner” locks two pieces.</div>
+    </div>
+  </section>
+</main>
+<!-- Plain scripts, in dependency order, so the folder works with no
+     build step and no server: just open index.html, or serve the folder. -->
+<script src="js/categories.js"></script>
+<script src="js/gender.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/outfits.js"></script>
+<script src="js/model.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

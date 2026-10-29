@@ -1,0 +1,12 @@
+# OS / editor files — nothing in this project needs secrets.
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+*.swp
+*.swo
+# No secrets, keys, or credentials are used by this static project.
+.env
+*.pem
+*.key
