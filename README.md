@@ -1,167 +1,157 @@
-# Divisa — outfit chatbot
+# Divisa: Zero-Dependency Deterministic Outfit Stylist Chatbot
 
-Divisa (Italian for *uniform*) is an outfit chatbot. Pick Male or Female,
-tell it the piece you want to wear, and it builds complete outfits around
-that piece — the piece stays locked in every outfit, while bottoms, layers,
-shoes, socks and accessories change to fit each occasion.
+[![CI/CD Pipeline](https://github.com/Cappuccino-san/Divisa/actions/workflows/ci.yml/badge.svg)](https://github.com/Cappuccino-san/Divisa/actions/workflows/ci.yml)
+[![GitHub Pages](https://github.com/Cappuccino-san/Divisa/actions/workflows/pages.yml/badge.svg)](https://cappuccino-san.github.io/Divisa/)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26.svg?logo=html5&logoColor=white)](index.html)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6.svg?logo=css3&logoColor=white)](css/style.css)
+[![JavaScript ES6+](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E.svg?logo=javascript&logoColor=black)](js/main.js)
+[![Node.js 20+ Tests](https://img.shields.io/badge/Node.js-20+-339933.svg?logo=node.js&logoColor=white)](tests/divisa.test.mjs)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-0A3A60.svg)](index.html)
 
-## Features
+**Divisa** (Italian for *uniform*) is a zero-dependency, deterministic outfit stylist chatbot built in vanilla HTML, CSS, and JavaScript. Pick **Male** or **Female**, tell it the key piece(s) you want to wear, and Divisa builds complete outfits around those locked anchors across 13 occasions—adjusting trousers, layers, shoes, socks/hosiery, and styling notes without external APIs, build steps, or runtime servers.
 
-- **Male / Female presets** with genuinely separate clothing. Every garment
-  is tagged male, female, or unisex (see `js/gender.js`); Male never gets
-  female-only items (dress, skirt, blouse, heels, …) and Female never gets
-  male-only items (Oxfords, Derbies, Brogues, Wingtips, Monk Straps,
-  Gurkha pants, Kilt, …).
-- **Chatbot thread that looks like a chatbot**: bot avatar, left bot bubbles,
-  right user bubbles, typing indicator, messaging input bar, suggested replies.
-- **Locked key pieces**: one piece, or several (“black shirt and black shoes”),
-  stays fixed in every outfit.
-- **13 occasions**, Night Out first and default, then Club, Dinner, Family
-  Gathering, Date Night, Brunch / Day Out, Party, Wedding, Formal,
-  Concert / Gig, Christening, Job Interview, Work / Smart.
-- **Outfit cards**: one card per occasion with a carousel (arrows, dots,
-  “Option X of 3”, favourite heart), a Model / Flat-lay toggle, an illustrated
-  model figure coloured by the outfit, and flat-lay tiles with category,
-  item name, shade name and hex.
-- **Wardrobe categories & catalogue breakdown**: TOP, OUTERWEAR, BOTTOM, FOOTWEAR,
-  browsable in the wardrobe library. Total catalogue is 301 items: 288 Twelve70
-  items (TOP 64, OUTERWEAR 68, BOTTOM 34, FOOTWEAR 122) plus 13 female staple
-  garments (Dress, Shirt Dress, Blouse, Camisole, Crop Top, Jumpsuit, Skirt,
-  Leggings, Heels, Ballet Flats, Flats, Stilettos, Pumps).
-  The library shows the filtered count per gender: Male shows 288 items (all
-  Twelve70 items, excluding female staples); Female shows 285 items (272 Twelve70
-  items fitting female plus the 13 female staples). Item names only are used —
-  no Twelve70 images or text are copied.
-- **Parser**: longest-match / consume-the-words, so “dress shirt” is one item,
-  never also a dress. Colour barrier: a colour must not bleed into the next
-  item — “white sambas and a harrington” is White Sambas + plain Harrington.
-- **Sock rules** on every outfit: dress socks match trousers, not shoes;
-  no-show socks for loafers/sneakers in casual contexts; crew socks for boots;
-  sheer nude hosiery for female skirt/dress + heels; opaque tights for boots
-  with a skirt; bare ankle for heels with trousers; sandals are barefoot.
-- **Why it works notes, palettes, conversational replies**, and dislike
-  handling: “I don't like these” asks what didn't work (too dressy, too dark,
-  shoes, layers, vibe) and pivots instead of re-serving the same looks.
-- **Wedding-white rule & guard**: for weddings, Divisa never proposes wearing
-  white in any form, unless it is for a male white dress shirt. All other white
-  guest items (white dress, white blouse, white skirt, white trousers, white
-  shoes, white suit, or ivory / cream / champagne equivalents) are flagged as
-  reserved for the bride before committing the lock, with navy, emerald, or
-  burgundy suggested instead via conversational reply handling and one-click
-  chips ([Switch to Navy] and [Pick another colour]).
-- **Dinner for men does not default to a blazer** (overshirt / bomber /
-  sweater instead). Blazers stay for Wedding, Formal, Work and Job Interview.
+> **Live Stylist App (GitHub Pages):** [https://cappuccino-san.github.io/Divisa/](https://cappuccino-san.github.io/Divisa/)
 
-## Architecture
+---
 
-Vanilla HTML / CSS / JS, no build step, no dependencies, no server.
-Plain `<script>` tags in dependency order, so the folder works by just
-opening `index.html` — ES modules and `fetch()` of local JSON are avoided
-on purpose, because both are blocked by some browsers under `file://`.
+## Quickstart
 
-```
-index.html          Thin shell: markup + script tags in dependency order
-css/style.css       All styles: dark editorial theme, chat thread, cards
-js/categories.js    Twelve70 vocabulary (288 items) + female staples
-js/gender.js        Gender classification: male / female / unisex
-js/parser.js        Longest-match parser, colour barrier, occasion words
-js/outfits.js       13 occasions, templates (3 variants each, per gender),
-                    sock rules, outfit builder
-js/model.js         Illustrated model SVG + flat-lay / item-list rendering
-js/chat.js          Conversational reply logic (greetings, colour pairs,
-                    dislike handling, wedding-white guard) — DOM-free
-js/main.js          Page wiring: state, gender/occasions, library, chat
-                    thread, carousel, model/flat-lay toggle, favourites
-data/categories.json  Same catalogue as JSON, for tooling / reference
-                    (the page itself uses js/categories.js, see above)
+Divisa runs directly in any modern browser with zero installation, zero build step, and zero environment variables.
+
+### 1. Open Directly (Zero-Server `file://` Mode)
+
+```bash
+git clone https://github.com/Cappuccino-san/Divisa.git
+cd Divisa
+
+# Open directly in your default browser:
+open index.html        # macOS
+xdg-open index.html    # Linux
+start index.html       # Windows
 ```
 
-Data flow: user text → `DivisaParser.parseInput(text, gender)` → locks
-(filtered by `DivisaGender.audFits`) → `DivisaOutfits.buildOutfit(gender,
-occasion, locks, variant)` → `DivisaModel.modelSVG / flatLayHTML` for
-rendering. Chat replies are produced by `DivisaChat` in `js/chat.js`;
-`js/main.js` only renders them.
+### 2. Serve Locally Over HTTP (Recommended)
 
-## How to run locally
-
-Option A — just open it:
-
-```
-open index.html
-```
-
-Option B — serve the folder (recommended, so fonts and any future
-fetches behave the same as on a live site):
-
-```
+```bash
 python3 -m http.server 8000
-# then open http://localhost:8000/
+# Open http://localhost:8000/
 ```
 
-No install, no build, no environment variables.
+### 3. Run Automated Verification & Unit Tests (100% Offline)
 
-## How to deploy as a static site
+Requires Node.js >= 20 (uses Node's built-in test runner with zero `npm install` required):
 
-Copy the whole `divisa/` folder to any static host (GitHub Pages,
-Netlify, Vercel, Cloudflare Pages, or your portfolio site's static
-folder) and point the site at `index.html`. There is no server code,
-no database, and no API key to configure.
+```bash
+# Check syntax across all browser scripts and test files
+for f in js/*.js tests/*.mjs; do node --check "$f"; done
 
-For a portfolio site, the usual pattern is to deploy this folder as a
-subdirectory, e.g. `https://your-site.example/divisa/`, and link to it
-from your projects page.
+# Validate HTML structure, script load order, CSS brace balance, and JSON/JS catalogue parity
+node tests/lint.mjs
 
-## How to extend
+# Run deterministic unit & smoke test suite
+node --test tests/divisa.test.mjs
+```
 
-- **Add an occasion**: add an entry to `OCCASIONS` in `js/outfits.js`,
-  then add a male pool and a female pool with the same id (tops, bottoms,
-  shoes, layers, finishings, notes — three of each, aligned by variant).
-  The occasion pills, parser words, and carousel pick it up automatically
-  if you also add its keyword to `OCCASION_WORDS` in `js/parser.js`.
-- **Add a garment**: add its name to the right category in
-  `js/categories.js` (and to `data/categories.json` for parity). Gender is
-  derived by `classifyAud()` in `js/gender.js` — add an explicit rule there
-  only if the name is ambiguous (e.g. a new female-only or male-only item).
-- **Add a template**: add or edit a pool in `js/outfits.js`. Variant 0 is
-  the first option shown, variant 1 is “Another option” step 1, variant 2
-  is step 2. Keep the note with the outfit — it is the “Why it works” text.
-- **Change a sock rule**: edit `sockFor()` in `js/outfits.js`. It receives
-  gender, occasion id, and the resolved outfit, so rules can key on shoes,
-  bottom, formality, or dress vs trousers.
-- **Change chat replies**: edit `js/chat.js` only. It has no DOM code, so
-  reply logic can be tested in Node without a browser.
+---
 
-## Known limitations (honest, by design)
+## System Architecture
 
-- **Illustrated model, not photo try-on.** The model is a colour-filled
-  SVG figure, not a photograph of a real person wearing the clothes.
-  Real photo try-on would need a separate image-generation / try-on
-  service and is out of scope for a static page.
-- **Rule-based chat, not a live model.** Replies come from templates,
-  a colour-pairing guide, and scripted feedback handling. There is no
-  LLM call, no account, and no conversation memory beyond the session.
-- **Favourites and locks are session-only.** They live in memory in
-  `js/main.js` and reset on reload or “Start over”. There is no
-  localStorage, database, or login in this build.
-- **Colour-window quirk (fixed for the common case).** Colours are read
-  only from the text after the previous garment match, which fixes the
-  reported “white sambas and a harrington” case. Very unusual phrasing
-  (e.g. a colour mentioned far from its garment) can still mis-attach.
-- **Not live browser click-tested in this build.** The JS was syntax-
-  checked and the parser / builder were exercised headlessly in Node
-  (see Verification below). Click through the carousel, model/flat-lay
-  toggle, gender switch, and category library in a browser after any
-  change to `js/main.js`.
+Divisa enforces a strict separation between **DOM-free deterministic styling engines** (`js/categories.js` through `js/chat.js`) and **browser UI wiring** (`js/main.js`). Scripts load via ordered plain `<script>` tags rather than ES modules or local `fetch()` calls so the application works identically under `file://` and hosted HTTP(S).
 
-## Verification done for this build
+| Module | Responsibility | DOM-Free |
+| :--- | :--- | :---: |
+| [`index.html`](index.html) | Semantic shell, accessibility landmarks, and ordered `<script>` manifest | — |
+| [`css/style.css`](css/style.css) | Dark editorial theme, responsive chat thread, outfit carousel, and flat-lay tiles | — |
+| [`js/categories.js`](js/categories.js) | 301-item wardrobe vocabulary (288 Twelve70 items + 13 female staples) | Yes |
+| [`data/categories.json`](data/categories.json) | Canonical JSON mirror of Twelve70 categories verified in CI for strict parity | — |
+| [`js/gender.js`](js/gender.js) | Deterministic `male` / `female` / `unisex` classifier (`classifyAud`, `audFits`) | Yes |
+| [`js/parser.js`](js/parser.js) | Longest-match garment extractor, colour barrier, and occasion detector | Yes |
+| [`js/outfits.js`](js/outfits.js) | 13 occasions × 2 genders × 3 variants (78 templates), sock/hosiery rules, builder | Yes |
+| [`js/model.js`](js/model.js) | Colour-filled illustrated SVG model figure, flat-lay HTML, and XSS escaping | Yes |
+| [`js/chat.js`](js/chat.js) | Conversational reply engine, colour-pairing guide, dislike pivot, wedding-white guard | Yes |
+| [`js/main.js`](js/main.js) | Session-only browser state, chat thread, wardrobe drawer, carousel, and toggles | No |
 
-- `node --check` on every `js/*.js` file — all pass.
-- Headless Node exercise of the parser / builder (loading
-  `categories.js`, `gender.js`, `parser.js`, `outfits.js`, `model.js`
-  in a VM, no DOM): Male + “green dress shirt” → exactly one lock,
-  Green Dress Shirt, male model, no dress; “white sambas and a
-  harrington” → White Sambas + plain Harrington; “black shirt and
-  black shoes” → both black; occasions list starts with Night Out;
-  carousel data exists for all 13 occasions × both genders (3 variants
-  each); model SVG contains no dress silhouette for the male
-  dress-shirt case.
+### Architecture Overview
+
+```mermaid
+%%{init: {'flowchart': {'htmlLabels': false}}}%%
+graph TD
+    subgraph UI["Browser UI Layer (index.html + js/main.js)"]
+        User["User Chat Input & Wardrobe Drawer"]
+        State["In-Memory Session State (gender, occasions, locks, carousel)"]
+        View["Chat Thread, Outfit Cards & Model / Flat-Lay Toggle"]
+    end
+
+    subgraph Data["Catalogue & Classification (DOM-Free)"]
+        Cats["js/categories.js (301 Items: 288 Twelve70 + 13 Female Staples)"]
+        JSONMirror["data/categories.json (CI Parity Mirror)"]
+        Gender["js/gender.js (classifyAud / audFits / filterLocksForGender)"]
+    end
+
+    subgraph Engine["Deterministic Styling Pipeline (DOM-Free)"]
+        Parser["js/parser.js (Longest-Match + Colour Barrier + Occasions)"]
+        Chat["js/chat.js (Wedding-White Guard + Dislike Pivot + Colour Guide)"]
+        Outfits["js/outfits.js (13 Occasions x 3 Variants + Sock Rules)"]
+        Model["js/model.js (Illustrated SVG + Flat-Lay + HTML Escaping)"]
+    end
+
+    User --> State
+    Cats --> Gender
+    Cats -.->|CI Parity Check| JSONMirror
+    Gender --> Parser
+    State -->|Raw Text + Gender| Parser
+    Parser -->|Locks + Occasions| Chat
+    Chat -->|Validated Locks + Replies| Outfits
+    Gender -->|Safety Filter| Outfits
+    Outfits -->|Resolved Outfit + Socks| Model
+    Model -->|Escaped HTML + SVG| View
+    Chat -->|Bot Bubbles + Action Chips| View
+```
+
+---
+
+## Engineering Differentiation & Domain Rules
+
+- **Strict Gender Separation**: Every garment in the 301-item catalogue (288 Twelve70 items across `TOP` 64, `OUTERWEAR` 68, `BOTTOM` 34, `FOOTWEAR` 122 + 13 female staples) is classified at runtime as `male`, `female`, or `unisex`. Male renders 288 items (excluding female staples); Female renders 283 items (270 fitting Twelve70 items + 13 female staples). Adjective compounds (`Dress Shirt`, `Dress Shoes`, `Dress Trousers`, `Oxford Shirt`) remain unisex and never misclassify as gowns or male dress shoes.
+- **Longest-Match Consumption & Colour Barrier**: `DivisaParser.parseInput()` sorts garment phrases longest-first and consumes matched character spans so `"green dress shirt"` yields one `Green Dress Shirt` lock—never also `"Dress"`. Colour lookup is bounded to the slice between the prior match and current match, ensuring `"white sambas and a harrington"` yields `White Sambas` + plain `Harrington`.
+- **Wedding-White Etiquette Guard**: For the `wedding` occasion, `DivisaChat.weddingWhiteGuard()` intercepts `white`, `ivory`, `cream`, and `champagne` guest anchors (with **male white dress shirt** as the sole exception) before committing the lock and offers one-click `[Switch to Navy]` or `[Pick another colour]` chips.
+- **Context-Aware Footwear & Sock Rules**: `DivisaOutfits.sockFor()` enforces barefoot sandals, sheer nude hosiery for dresses/skirts with heels, bare ankle for heels with trousers, opaque tights for boots with skirts, invisible no-show socks for casual loafers, trouser-matched dress socks for formal loafers/oxfords, crew socks for boots, and shoe-matched ankle socks for sneakers.
+- **Occasion Nuance & Dislike Pivoting**: Men's **Dinner** intentionally avoids defaulting to a blazer (using overshirts, bombers, or knitwear instead), reserving blazers for Wedding, Formal, Work, and Job Interview. Dislike feedback (`"I don't like these"`) diagnoses why (`too dressy`, `too dark`, `shoes`, `layers`, `vibe`) and pivots instead of cycling stale looks.
+- **Headless Testability & Zero-Runtime Secrets**: Because all 6 domain modules are DOM-free, the full parser, gender filter, 78 outfit templates, SVG renderer, HTML escaper, and wedding-white guard execute deterministically in Node (`tests/divisa.test.mjs`) with zero external dependencies or API keys.
+
+---
+
+## Extending Divisa
+
+- **Add an occasion**: Add an entry to `OCCASIONS` plus aligned 3-variant male/female pools in [`js/outfits.js`](js/outfits.js), and register its keywords in `OCCASION_WORDS` inside [`js/parser.js`](js/parser.js).
+- **Add a garment**: Add the item to [`js/categories.js`](js/categories.js) and mirror it in [`data/categories.json`](data/categories.json) (`node tests/lint.mjs` enforces parity). Update [`js/gender.js`](js/gender.js) only if the name requires explicit male-only or female-only tagging.
+- **Adjust sock rules**: Edit `sockFor()` in [`js/outfits.js`](js/outfits.js).
+- **Adjust chat replies or guards**: Edit [`js/chat.js`](js/chat.js) and add a corresponding assertion in [`tests/divisa.test.mjs`](tests/divisa.test.mjs).
+
+---
+
+## Known Limitations (By Design)
+
+- **Illustrated SVG figure, not photo try-on**: `js/model.js` renders a colour-filled editorial SVG silhouette rather than photorealistic virtual try-on.
+- **Deterministic rule-based chat**: Replies come from curated templates, colour-pairing tables, and structured feedback handlers—no LLM calls, no accounts, and no persistent storage across reloads.
+- **Session-only memory**: Gender, locks, occasions, and favourites live in memory in `js/main.js` and reset on page reload or **Start over**.
+
+---
+
+## Deployment (Static Hosting / GitHub Pages)
+
+Divisa ships with an automated GitHub Pages workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) that stages `index.html`, `css/`, `js/`, `data/`, and `.nojekyll` and deploys on pushes to `main` once GitHub Pages (**Settings -> Pages -> Source: GitHub Actions**) is enabled. The same static directory can also be deployed verbatim to Netlify, Vercel, or Cloudflare Pages with zero configuration.
+
+---
+
+## Governance, Licensing & Standards
+
+Divisa is open-source software governed by the following repository standards:
+
+- [LICENSE](LICENSE): MIT License — Copyright (c) 2026 Divisa (Cappuccino-san).
+- [CONTRIBUTING.md](CONTRIBUTING.md): Local prerequisites, offline lint/test workflow, domain invariants, and PR guidelines.
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md): Contributor Covenant v2.1.
+- [SECURITY.md](SECURITY.md): Vulnerability reporting policy, response SLAs, and client-side security posture.
+- [Issue Templates](.github/ISSUE_TEMPLATE/): Structured [Bug Report](.github/ISSUE_TEMPLATE/bug_report.md) and [Feature Request](.github/ISSUE_TEMPLATE/feature_request.md) templates.
+- [Pull Request Template](.github/pull_request_template.md): Domain invariant checklist and verification table.
