@@ -40,7 +40,7 @@ jobs:
 
       - name: Setup Pages
         if: steps.pages_status.outputs.enabled == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Stage Static Assets & Create .nojekyll
         run: |
