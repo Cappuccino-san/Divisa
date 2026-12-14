@@ -7,6 +7,6 @@ Thumbs.db
 *.swp
 *.swo
 # No secrets, keys, or credentials are used by this static project.
-.env
+.env*
 *.pem
 *.key
